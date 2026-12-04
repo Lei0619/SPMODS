@@ -35,8 +35,11 @@ Route::middleware(['auth', 'role:admin'])
         })->name('admin.driver-applications.create');
         Route::get('/admin/driver-applications/{driverApp}', [DashboardController::class, 'show'])
             ->name('admin.driver-applications.show');
+        Route::patch('/admin/driver-applications/{driverApp}/approve', [DriverAppController::class, 'approve'])
+            ->name('admin.driver-applications.approve');
 
-        // adding update feature for approved and declined driver application.
+        Route::patch('/admin/driver-applications/{driverApp}/decline', [DriverAppController::class, 'decline'])
+            ->name('admin.driver-applications.decline');
     });
 
 // admin's vehicle routes

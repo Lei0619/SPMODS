@@ -138,4 +138,26 @@ class DriverAppController extends Controller
         return Redirect::route('drivers.index')
             ->with('success', 'Driver application approved.');
     }
+
+    public function decline(DriverApp $driverApp)
+    {
+        DB::transaction(function () use ($driverApp): void {
+            $application = DriverApp::query()
+                ->lockForUpdate()
+                ->findOrFail($driverApp->id);
+
+            if ($application->status !== 'pending') {
+                throw ValidationException::withMessages([
+                    'application' => 'Only pending applications can be rejected.',
+                ]);
+            }
+
+            $application->update([
+                'status' => 'rejected',
+                'rejected_at' => now(),
+            ]);
+        });
+
+        return Redirect::back();
+    }
 }

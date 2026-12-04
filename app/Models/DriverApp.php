@@ -20,6 +20,7 @@ class DriverApp extends Model
         'license_number',
         'license_type',
         'license_expiry_date',
+        'rejected_at',
         'status',
     ];
 
