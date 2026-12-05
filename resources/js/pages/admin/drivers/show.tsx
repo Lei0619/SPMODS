@@ -21,13 +21,10 @@ type Driver = {
     vehicle?: {
         id: number;
         plate_number: string;
-        vehicle_type: string;
         max_capacity: number;
-        device_id: string | null;
         driver_id: number | null;
-        route_id: number | null;
         status: string;
-    } | null;
+    };
     violations?: Violation[];
 };
 
@@ -131,34 +128,17 @@ export default function DriverShow({ driver }: Props) {
                     <strong>Status:</strong> {driver.status}
                 </p>
 
-                <hr />
-
-                <h4>Vehicle</h4>
-
-                {driver.vehicle ? (
-                    <>
-                        <p>
-                            <strong>Plate Number:</strong>{' '}
-                            {driver.vehicle.plate_number}
-                        </p>
-
-                        <p>
-                            <strong>Vehicle Type:</strong>{' '}
-                            {driver.vehicle.vehicle_type}
-                        </p>
-
-                        <p>
-                            <strong>Maximum Capacity:</strong>{' '}
-                            {driver.vehicle.max_capacity}
-                        </p>
-
-                        <p>
-                            <strong>Device ID:</strong>{' '}
-                            {driver.vehicle.device_id ?? 'None'}
-                        </p>
-                    </>
-                ) : (
-                    <p>No vehicle assigned.</p>
+                {driver.vehicle && (
+                    <CCard>
+                        <CCardBody>
+                            <p>
+                                <strong>Plate Number:</strong> {driver.vehicle.plate_number}
+                            </p>
+                            <p>
+                                <strong>Maximum Capacity:</strong> {driver.vehicle.max_capacity}
+                            </p>
+                        </CCardBody>
+                    </CCard>
                 )}
 
                 <hr />
