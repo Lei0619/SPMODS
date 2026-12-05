@@ -48,8 +48,9 @@ export default function DriverApplications({
                                 className="mt-2"
                                 onClick={() =>
                                     router.patch(
-                                        'admin.driver-applications.approve',
-                                        { id: application.id },
+                                        `/admin/driver-applications/${application.id}/approve`,
+                                        {},
+                                        { preserveScroll: true },
                                     )
                                 }
                             >
@@ -63,8 +64,9 @@ export default function DriverApplications({
                                 className="mt-2 ml-2"
                                 onClick={() =>
                                     router.patch(
-                                        'admin.driver-applications.reject',
-                                        { id: application.id },
+                                        `/admin/driver-applications/${application.id}/decline`,
+                                        {},
+                                        { preserveScroll: true },
                                     )
                                 }
                             >
